@@ -140,6 +140,8 @@ def main():
     fig.legend(handles=handles, loc="lower center", ncol=3, frameon=False, bbox_to_anchor=(0.5, -0.01))
     fig.tight_layout(rect=(0, 0.06, 1, 1))
     fig.savefig(os.path.join(OUT, "fig_regions.png"), dpi=200)
+    with plt.rc_context({"pdf.fonttype": 42}):  # TrueType fonts in the PDF
+        fig.savefig(os.path.join(OUT, "fig_regions.pdf"))
     for name, rl, TT in (("annual 1%", res1, 1), ("quarterly 0.5%", resq, Tq), ("annual 2%", resa, Ta)):
         for rr in rl:
             d = np.degrees(rr["psi"])

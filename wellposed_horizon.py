@@ -93,6 +93,8 @@ def plot(p):
     ax.tick_params(labelsize=9, colors="#4a4a4a")
     ax.legend(frameon=False, fontsize=9, loc="upper left")
     fig.savefig(os.path.join(OUT, "fig_wellposed_horizon.png"), dpi=170)
+    with plt.rc_context({"pdf.fonttype": 42}):  # TrueType fonts in the PDF
+        fig.savefig(os.path.join(OUT, "fig_wellposed_horizon.pdf"))
     print("figure written")
 
 

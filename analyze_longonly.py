@@ -127,6 +127,8 @@ def main():
                Line2D([], [], color="#1f1f1f", ls="--", lw=1.6, label="optimal share without costs")]
     fig.legend(handles=handles, loc="outside upper center", ncol=4, frameon=False, fontsize=10)
     fig.savefig(os.path.join(OUT, "fig_longonly_regions.png"), dpi=170)
+    with plt.rc_context({"pdf.fonttype": 42}):  # TrueType fonts in the PDF
+        fig.savefig(os.path.join(OUT, "fig_longonly_regions.pdf"))
     print("figure written")
 
 

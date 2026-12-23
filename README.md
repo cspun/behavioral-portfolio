@@ -25,7 +25,7 @@ before the scripts that read them.
 | In the paper | Script | Output |
 |---|---|---|
 | Table 1 (critical costs, base case); Section 3.4 | `sensitivity.py --scenario base`, then `summarize_sensitivity.py` | `output/sensitivity/summary.csv` |
-| Figure 1 (well-posed horizon against the cost) | `wellposed_horizon.py` (after `frictionless_comparison.py`) | `output/fig_wellposed_horizon.png` |
+| Figure 1 (well-posed horizon against the cost) | `wellposed_horizon.py` (after `frictionless_comparison.py`) | `output/fig_wellposed_horizon.pdf` (and `.png`) |
 | Table 2, Section 3.5, Figure S1 (other frequencies and preferences) | `sensitivity.py` (all scenarios), `summarize_sensitivity.py` | `output/sensitivity/` |
 | Section 3.5 and Conclusion, "Continuous trading" (26 and 52 periods a year) | `sensitivity.py --scenario biweekly` / `weekly` | `output/sensitivity/biweekly_k26-26.csv`, `weekly_k52-52*.csv` |
 | Corollary 3.12, Remark 3.13, Supplement S1 (comparison bound) | `frictionless_comparison.py` | `output/frictionless_*.csv` |
@@ -34,7 +34,7 @@ before the scripts that read them.
 | Remark 4.14 and Example 4.15 (last-period targets) | `last_period_targets.py` | screen |
 | Section 4.5 (one-period counts over 576 parameter sets) | `c2_unimodality.py` | `output/c2/unimodality.csv` |
 | Table 3, Table S2, Section 4.5 (regions over several periods) | `c2_regions.py` | `output/c2/regions.csv`, `output/c2/regions_detail.csv` |
-| Figure 2 (trade regions) | `c2_figure.py` | `output/c2/fig_regions.png` |
+| Figure 2 (trade regions) | `c2_figure.py` | `output/c2/fig_regions.pdf` (and `.png`) |
 | Proposition 4.16 and Remark A.5 (numerical checks) | `c2_lognormal_check.py` | screen |
 | Section 5, Figure 3, Table 4 (long-only) | `bps_longonly.py`, `analyze_longonly.py`, `longonly_check.py` | `output_longonly/` |
 | Supplement S3 (long-only accuracy, the jump at 0.5%) | `longonly_refine_compare.py`, `check_convergence.py` | `output_longonly/refined_*/compare_log.txt` |
@@ -54,7 +54,7 @@ before the scripts that read them.
   (recursion of Theorem 3.1 on C_t(ψ_B), 2001 angles, up to 6 periods) and the buy-and-hold bound
   b^(k) ≤ λ of Proposition 3.6. Writes `output/wellposed_horizon.csv`, `output/critical_cost.csv` (critical
   costs on the 0.25% grid; the bisection values in `output/sensitivity/summary.csv` are the ones reported)
-  and `output/fig_wellposed_horizon.png` (Figure 1) in about 2 minutes; when
+  and `output/fig_wellposed_horizon.pdf` and `.png` (Figure 1) in about 2 minutes; when
   `output/frictionless_comparison.csv` exists the figure also shows the sufficient bound of Theorem 3.10.
   `--confirm 0.005` rechecks one cost on 4001 and 8001 angles; `--plot_only` redraws from the CSVs.
 - `frictionless_comparison.py`: the sufficient condition of Theorem 3.10 (comparison with a frictionless
@@ -98,7 +98,7 @@ before the scripts that read them.
   grid cells; the four-ratio rule in 91 of the 96 cases outside θ = 0.6. Use at least 3000 return nodes:
   with 400, the kinks of the discrete law create spurious bands (θ = 0.6 still shows small spurious
   peaks with 3000; Supplement S2, "Discretization").
-- `c2_figure.py`: draws `output/c2/fig_regions.png` (Figure 2) in about 10 seconds.
+- `c2_figure.py`: draws `output/c2/fig_regions.pdf` and `.png` (Figure 2) in about 10 seconds.
 - `c2_checks.py refine|nonsp|robust` (about 2 minutes in all; prints to the screen). `refine` gives the
   base-case target ratios 3.33 / 4.95 / 14.41 / 6.85 and the angles of Remark 4.9. `nonsp` shows that in
   the 12 cases without single-peakedness where the four ratios still match, the extra maxima lie on the
@@ -126,7 +126,7 @@ before the scripts that read them.
     `output_longonly/refined_nq2000/` used `--nq 2000 --n_base 401 --n_dense 2001` (about 1,300 s per
     cost); `output_longonly/refined_npi401/` used `--n_pi 401` (about 165 s per cost).
 - `analyze_longonly.py`: reads every `LO_T4_cost*.npz` and writes `regions.csv` (trade intervals in π at
-  chosen wealth levels), `summary.csv` and `fig_longonly_regions.png` (Figure 3).
+  chosen wealth levels), `summary.csv` and `fig_longonly_regions.pdf` and `.png` (Figure 3).
 - `longonly_check.py` (a few seconds): the last-period targets of the model with borrowing by quadrature,
   the identity (1−β)·(sell target) = frictionless target when δ = β (Remark 4.14), a check of
   Proposition 5.3 (last period: the borrowing policy capped at zero cash) against
