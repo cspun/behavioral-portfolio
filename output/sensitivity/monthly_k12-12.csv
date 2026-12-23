@@ -1,0 +1,2 @@
+scenario,period_years,k,horizon_years,c_bh,c_star,c_star_lo,c_even,theta,lam
+monthly,0.08333333333333333,12,1.0,0.0,0.003380559792276472,0.003377645516593475,0.011936873197555542,0.88,2.25

@@ -1,0 +1,105 @@
+
+=== cost 0.0
+ 1 period(s) to go, 0.5 < w < 2: actions agree at 99.93% of 134067 points; targets differ by at most 1 pi-steps where both trade the same way (0 points by more than 2); max |dphi| / max |phi| = 7.2e-05, max relative difference where |phi| > 5% of max = 1.1e-04
+    Table 4 range: default [0.936, 1.255], refined [0.935, 1.255]; any sale: default True, refined True
+ 2 period(s) to go, 0.5 < w < 2: actions agree at 99.97% of 134067 points; targets differ by at most 1 pi-steps where both trade the same way (0 points by more than 2); max |dphi| / max |phi| = 8.6e-05, max relative difference where |phi| > 5% of max = 3.6e-04
+    Table 4 range: default [0.984, 1.151], refined [0.983, 1.149]; any sale: default True, refined True
+ 3 period(s) to go, 0.5 < w < 2: actions agree at 100.00% of 134067 points; targets differ by at most 0 pi-steps where both trade the same way (0 points by more than 2); max |dphi| / max |phi| = 1.1e-04, max relative difference where |phi| > 5% of max = 6.3e-04
+    Table 4 range: default empty, refined empty; any sale: default False, refined False
+ 4 period(s) to go, 0.5 < w < 2: actions agree at 100.00% of 134067 points; targets differ by at most 0 pi-steps where both trade the same way (0 points by more than 2); max |dphi| / max |phi| = 1.4e-04, max relative difference where |phi| > 5% of max = 1.0e-03
+    Table 4 range: default empty, refined empty; any sale: default False, refined False
+    h=1 default w=0.9802: B[0.000,0.285]->0.290 N[0.290,0.290]->0.290 S[0.295,1.000]->0.290
+    h=1 refined w=0.9802: B[0.000,0.285]->0.290 N[0.290,0.290]->0.290 S[0.295,1.000]->0.290
+    h=1 default w=1.0492: B[0.000,0.225]->0.230 N[0.230,0.230]->0.230 S[0.235,1.000]->0.230
+    h=1 refined w=1.0502: B[0.000,0.230]->0.235 N[0.235,0.235]->0.235 S[0.240,1.000]->0.235
+    h=1 default w=1.1008: B[0.000,0.445]->0.450 N[0.450,0.450]->0.450 S[0.455,1.000]->0.450
+    h=1 refined w=1.0997: B[0.000,0.440]->0.445 N[0.445,0.445]->0.445 S[0.450,1.000]->0.445
+    h=2 default w=0.9802: B[0.000,0.995]->1.000 N[1.000,1.000]->1.000
+    h=2 refined w=0.9802: B[0.000,0.995]->1.000 N[1.000,1.000]->1.000
+    h=2 default w=1.0492: B[0.000,0.840]->0.845 N[0.845,0.845]->0.845 S[0.850,1.000]->0.845
+    h=2 refined w=1.0502: B[0.000,0.840]->0.845 N[0.845,0.845]->0.845 S[0.850,1.000]->0.845
+    h=2 default w=1.1008: B[0.000,0.890]->0.895 N[0.895,0.895]->0.895 S[0.900,1.000]->0.895
+    h=2 refined w=1.0997: B[0.000,0.890]->0.895 N[0.895,0.895]->0.895 S[0.900,1.000]->0.895
+  two periods to go, default: buy objective from pi = 0 has two local maxima for w in none; target from pi = 0: 0.9704:1.000 0.9900:0.965 0.9940:0.950 1.0000:0.930 1.0020:0.925 1.0060:0.915 1.0101:0.905 1.0202:0.880
+  two periods to go, refined: buy objective from pi = 0 has two local maxima for w in none; target from pi = 0: 0.9704:1.000 0.9900:0.970 0.9950:0.950 1.0000:0.935 1.0030:0.925 1.0060:0.915 1.0070:0.910 1.0101:0.905 1.0202:0.880
+
+=== cost 0.005
+ 1 period(s) to go, 0.5 < w < 2: actions agree at 99.92% of 134067 points; targets differ by at most 1 pi-steps where both trade the same way (0 points by more than 2); max |dphi| / max |phi| = 2.8e-04, max relative difference where |phi| > 5% of max = 1.4e-04
+    Table 4 range: default [0.899, 1.331], refined [0.899, 1.331]; any sale: default True, refined True
+ 2 period(s) to go, 0.5 < w < 2: actions agree at 99.98% of 134067 points; targets differ by at most 2 pi-steps where both trade the same way (0 points by more than 2); max |dphi| / max |phi| = 8.5e-05, max relative difference where |phi| > 5% of max = 4.5e-04
+    Table 4 range: default [0.936, 1.235], refined [0.936, 1.235]; any sale: default False, refined False
+ 3 period(s) to go, 0.5 < w < 2: actions agree at 100.00% of 134067 points; targets differ by at most 0 pi-steps where both trade the same way (0 points by more than 2); max |dphi| / max |phi| = 1.1e-04, max relative difference where |phi| > 5% of max = 7.2e-04
+    Table 4 range: default empty, refined empty; any sale: default False, refined False
+ 4 period(s) to go, 0.5 < w < 2: actions agree at 100.00% of 134067 points; targets differ by at most 0 pi-steps where both trade the same way (0 points by more than 2); max |dphi| / max |phi| = 1.4e-04, max relative difference where |phi| > 5% of max = 1.1e-03
+    Table 4 range: default empty, refined empty; any sale: default False, refined False
+    h=1 default w=0.9802: B[0.000,0.175]->0.180-0.185 N[0.180,0.315]->0.180-0.315 S[0.320,1.000]->0.315-0.360
+    h=1 refined w=0.9802: B[0.000,0.175]->0.180-0.190 N[0.180,0.310]->0.180-0.310 S[0.315,1.000]->0.310-0.360
+    h=1 default w=1.0492: B[0.000,0.185]->0.185-0.190 N[0.190,0.225]->0.190-0.225 S[0.230,1.000]->0.205-0.225
+    h=1 refined w=1.0502: B[0.000,0.190]->0.190-0.195 N[0.195,0.230]->0.195-0.230 S[0.235,1.000]->0.210-0.230
+    h=1 default w=1.1008: B[0.000,0.365]->0.365-0.370 N[0.370,0.440]->0.370-0.440 S[0.445,1.000]->0.430-0.440
+    h=1 refined w=1.0997: B[0.000,0.365]->0.360-0.370 N[0.370,0.435]->0.370-0.435 S[0.440,1.000]->0.425-0.435
+    h=2 default w=0.9802: B[0.000,0.700]->0.705-0.730 N[0.705,1.000]->0.705-1.000
+    h=2 refined w=0.9802: B[0.000,0.700]->0.705-0.730 N[0.705,1.000]->0.705-1.000
+    h=2 default w=1.0492: B[0.000,0.320]->0.315-0.325 N[0.325,1.000]->0.325-1.000
+    h=2 refined w=1.0502: B[0.000,0.325]->0.320-0.330 N[0.330,1.000]->0.330-1.000
+    h=2 default w=1.1008: B[0.000,0.585]->0.580-0.590 N[0.590,1.000]->0.590-1.000
+    h=2 refined w=1.0997: B[0.000,0.585]->0.575-0.590 N[0.590,1.000]->0.590-1.000
+  narrow band near w = 1, two periods to go:
+    default w=1.0020: B[0.000,0.520]->0.525-0.555 N[0.525,1.000]->0.525-1.000
+    refined w=1.0020: B[0.000,0.525]->0.530-0.560 N[0.530,1.000]->0.530-1.000
+    default w=1.0040: B[0.000,0.495]->0.500-0.535 N[0.500,1.000]->0.500-1.000
+    refined w=1.0050: B[0.000,0.480]->0.485-0.525 N[0.485,1.000]->0.485-1.000
+    default w=1.0101: B[0.000,0.065]->0.065-0.070 N[0.070,1.000]->0.070-1.000
+    refined w=1.0101: B[0.000,0.065]->0.065-0.070 N[0.070,1.000]->0.070-1.000
+    default w=1.0202: B[0.000,0.130]->0.135 N[0.135,1.000]->0.135-1.000
+    refined w=1.0202: B[0.000,0.135]->0.135-0.140 N[0.140,1.000]->0.140-1.000
+  two periods to go, default: buy objective from pi = 0 has two local maxima for w in [1.0020, 1.0101]; target from pi = 0: 0.9704:0.790 0.9900:0.660 0.9940:0.630 1.0000:0.575 1.0020:0.555 1.0060:0.505 1.0101:0.065 1.0202:0.135
+  two periods to go, refined: buy objective from pi = 0 has two local maxima for w in [1.0010, 1.0101]; target from pi = 0: 0.9704:0.795 0.9900:0.660 0.9950:0.620 1.0000:0.580 1.0030:0.545 1.0060:0.510 1.0070:0.045 1.0101:0.065 1.0202:0.135
+
+=== cost 0.01
+ 1 period(s) to go, 0.5 < w < 2: actions agree at 99.94% of 134067 points; targets differ by at most 1 pi-steps where both trade the same way (0 points by more than 2); max |dphi| / max |phi| = 2.8e-04, max relative difference where |phi| > 5% of max = 1.5e-04
+    Table 4 range: default [0.866, 1.421], refined [0.866, 1.421]; any sale: default True, refined True
+ 2 period(s) to go, 0.5 < w < 2: actions agree at 99.98% of 134067 points; targets differ by at most 1 pi-steps where both trade the same way (0 points by more than 2); max |dphi| / max |phi| = 8.4e-05, max relative difference where |phi| > 5% of max = 4.1e-04
+    Table 4 range: default [0.905, 1.304], refined [0.904, 1.305]; any sale: default False, refined False
+ 3 period(s) to go, 0.5 < w < 2: actions agree at 100.00% of 134067 points; targets differ by at most 1 pi-steps where both trade the same way (0 points by more than 2); max |dphi| / max |phi| = 1.1e-04, max relative difference where |phi| > 5% of max = 6.7e-04
+    Table 4 range: default [1.026, 1.114], refined [1.027, 1.113]; any sale: default False, refined False
+ 4 period(s) to go, 0.5 < w < 2: actions agree at 100.00% of 134067 points; targets differ by at most 0 pi-steps where both trade the same way (0 points by more than 2); max |dphi| / max |phi| = 1.4e-04, max relative difference where |phi| > 5% of max = 1.1e-03
+    Table 4 range: default empty, refined empty; any sale: default False, refined False
+    h=1 default w=0.9802: B[0.000,0.125]->0.130-0.140 N[0.130,0.340]->0.130-0.340 S[0.345,1.000]->0.340-0.435
+    h=1 refined w=0.9802: B[0.000,0.125]->0.130-0.140 N[0.130,0.340]->0.130-0.340 S[0.345,1.000]->0.340-0.435
+    h=1 default w=1.0492: B[0.000,0.155]->0.155-0.160 N[0.160,0.220]->0.160-0.220 S[0.225,1.000]->0.185-0.220
+    h=1 refined w=1.0502: B[0.000,0.160]->0.160-0.165 N[0.165,0.225]->0.165-0.225 S[0.230,1.000]->0.190-0.225
+    h=1 default w=1.1008: B[0.000,0.310]->0.305-0.315 N[0.315,0.430]->0.315-0.430 S[0.435,1.000]->0.405-0.430
+    h=1 refined w=1.0997: B[0.000,0.305]->0.305-0.310 N[0.310,0.430]->0.310-0.430 S[0.435,1.000]->0.400-0.430
+    h=2 default w=0.9802: B[0.000,0.335]->0.340-0.395 N[0.340,1.000]->0.340-1.000
+    h=2 refined w=0.9802: B[0.000,0.335]->0.340-0.395 N[0.340,1.000]->0.340-1.000
+    h=2 default w=1.0492: B[0.000,0.210]->0.210-0.215 N[0.215,1.000]->0.215-1.000
+    h=2 refined w=1.0502: B[0.000,0.215]->0.210-0.220 N[0.220,1.000]->0.220-1.000
+    h=2 default w=1.1008: B[0.000,0.420]->0.405-0.425 N[0.425,1.000]->0.425-1.000
+    h=2 refined w=1.0997: B[0.000,0.415]->0.405-0.420 N[0.420,1.000]->0.420-1.000
+  two periods to go, default: buy objective from pi = 0 has two local maxima for w in none; target from pi = 0: 0.9704:0.525 0.9900:0.200 0.9940:0.125 1.0000:0.000 1.0020:0.010 1.0060:0.025 1.0101:0.045 1.0202:0.085
+  two periods to go, refined: buy objective from pi = 0 has two local maxima for w in none; target from pi = 0: 0.9704:0.520 0.9900:0.200 0.9950:0.100 1.0000:0.000 1.0030:0.015 1.0060:0.025 1.0070:0.030 1.0101:0.045 1.0202:0.090
+
+=== cost 0.02
+ 1 period(s) to go, 0.5 < w < 2: actions agree at 99.93% of 134067 points; targets differ by at most 2 pi-steps where both trade the same way (0 points by more than 2); max |dphi| / max |phi| = 2.9e-04, max relative difference where |phi| > 5% of max = 1.4e-04
+    Table 4 range: default [0.791, 2.086], refined [0.791, 2.086]; any sale: default True, refined True
+ 2 period(s) to go, 0.5 < w < 2: actions agree at 99.98% of 134067 points; targets differ by at most 1 pi-steps where both trade the same way (0 points by more than 2); max |dphi| / max |phi| = 8.3e-05, max relative difference where |phi| > 5% of max = 3.9e-04
+    Table 4 range: default [0.854, 1.451], refined [0.853, 1.454]; any sale: default False, refined False
+ 3 period(s) to go, 0.5 < w < 2: actions agree at 99.98% of 134067 points; targets differ by at most 8 pi-steps where both trade the same way (42 points by more than 2); max |dphi| / max |phi| = 1.2e-04, max relative difference where |phi| > 5% of max = 6.5e-04
+    Table 4 range: default [0.898, 1.331], refined [0.898, 1.331]; any sale: default False, refined False
+ 4 period(s) to go, 0.5 < w < 2: actions agree at 100.00% of 134067 points; targets differ by at most 0 pi-steps where both trade the same way (0 points by more than 2); max |dphi| / max |phi| = 1.4e-04, max relative difference where |phi| > 5% of max = 1.0e-03
+    Table 4 range: default empty, refined empty; any sale: default False, refined False
+    h=1 default w=0.9802: B[0.000,0.070]->0.075-0.080 N[0.075,0.420]->0.075-0.420 S[0.425,1.000]->0.420-0.590
+    h=1 refined w=0.9802: B[0.000,0.070]->0.075-0.080 N[0.075,0.415]->0.075-0.415 S[0.420,1.000]->0.415-0.590
+    h=1 default w=1.0492: B[0.000,0.085]->0.090 N[0.090,0.215]->0.090-0.215 S[0.220,1.000]->0.135-0.215
+    h=1 refined w=1.0502: B[0.000,0.090]->0.090-0.095 N[0.095,0.220]->0.095-0.220 S[0.225,1.000]->0.140-0.215
+    h=1 default w=1.1008: B[0.000,0.175]->0.175-0.180 N[0.180,0.415]->0.180-0.415 S[0.420,1.000]->0.365-0.415
+    h=1 refined w=1.0997: B[0.000,0.170]->0.170-0.175 N[0.175,0.415]->0.175-0.415 S[0.420,1.000]->0.360-0.410
+    h=2 default w=0.9802: B[0.000,0.120]->0.125-0.145 N[0.125,1.000]->0.125-1.000
+    h=2 refined w=0.9802: B[0.000,0.120]->0.125-0.145 N[0.125,1.000]->0.125-1.000
+    h=2 default w=1.0492: B[0.000,0.150]->0.145-0.155 N[0.155,1.000]->0.155-1.000
+    h=2 refined w=1.0502: B[0.000,0.155]->0.150-0.160 N[0.160,1.000]->0.160-1.000
+    h=2 default w=1.1008: B[0.000,0.300]->0.290-0.305 N[0.305,1.000]->0.305-1.000
+    h=2 refined w=1.0997: B[0.000,0.295]->0.285-0.300 N[0.300,1.000]->0.300-1.000
+  two periods to go, default: buy objective from pi = 0 has two local maxima for w in none; target from pi = 0: 0.9704:0.215 0.9900:0.075 0.9940:0.045 1.0000:0.000 1.0020:0.005 1.0060:0.020 1.0101:0.030 1.0202:0.060
+  two periods to go, refined: buy objective from pi = 0 has two local maxima for w in none; target from pi = 0: 0.9704:0.220 0.9900:0.070 0.9950:0.035 1.0000:0.000 1.0030:0.010 1.0060:0.020 1.0070:0.020 1.0101:0.030 1.0202:0.060

@@ -1,0 +1,2 @@
+scenario,period_years,k,horizon_years,c_bh,c_star,c_star_lo,c_even,theta,lam
+weekly,0.019230769230769232,52,1.0,0.0,0.004763247081427835,0.004755048721563071,0.033580482006073,0.88,2.25

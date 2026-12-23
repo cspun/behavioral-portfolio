@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+# solver arrays (large; rerun the solvers to recreate them)
+*.npz
+# run logs
+log_*.txt
