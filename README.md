@@ -33,7 +33,8 @@ before the scripts that read them.
 | Remark 4.9 (base-case ratios and angles); checks in Section 4.5 and Supplement S2 | `c2_checks.py refine / nonsp / robust` | screen |
 | Remark 4.14 and Example 4.15 (last-period targets) | `last_period_targets.py` | screen |
 | Section 4.5 (one-period counts over 576 parameter sets) | `c2_unimodality.py` | `output/c2/unimodality.csv` |
-| Table 3, Table S2, Section 4.5 (regions over several periods) | `c2_regions.py` | `output/c2/regions.csv`, `output/c2/regions_detail.csv` |
+| Table 3, Table S2, Section 4.5 (regions over several periods) | `c2_regions_quad.py` | `output/c2/quad_breakpoints/regions_quad.csv`, `regions_quad_detail.csv`, `compare.txt` |
+| Section 4.5 and Supplement S2, "Discretization" (3000 return nodes, for comparison) | `c2_regions.py` | `output/c2/regions.csv`, `output/c2/regions_detail.csv` |
 | Figure 2 (trade regions) | `c2_figure.py` | `output/c2/fig_regions.pdf` (and `.png`) |
 | Proposition 4.16 and Remark A.5 (numerical checks) | `c2_lognormal_check.py` | screen |
 | Section 5, Figure 3, Table 4 (long-only) | `bps_longonly.py`, `analyze_longonly.py`, `longonly_check.py` | `output_longonly/` |
@@ -90,20 +91,32 @@ before the scripts that read them.
   over 576 parameter sets. Writes `output/c2/unimodality.csv` in about 2.5 minutes. In all 147 well-posed
   sets with E q_a > 0 and E U(q_b) < 0 the four functions are single-peaked; the 128 failures are of the
   two kinds (F1) and (F2) of Remark 4.11 (explained in Remark 4.17).
-- `c2_regions.py`: several periods. Runs `bps_tc_prototype.solve` (3001 angles, 3000 return nodes) for five
-  scenarios and six costs up to 6 periods, reads off the regions, evaluates the four ray functions from
-  C_t, and compares the solver's policy with the exact rule of Proposition 4.1 (running maxima of the four
-  functions) and with the four-ratio rule of Theorem 4.6. Writes `output/c2/regions.csv` and
-  `output/c2/regions_detail.csv` in about 2.5 minutes. The exact rule matches in all 117 cases up to two
-  grid cells; the four-ratio rule in 91 of the 96 cases outside θ = 0.6. Use at least 3000 return nodes:
-  with 400, the kinks of the discrete law create spurious bands (θ = 0.6 still shows small spurious
-  peaks with 3000; Supplement S2, "Discretization").
+- `c2_regions_quad.py`: several periods (Table 3). For five scenarios and six costs up to 6 periods it
+  solves the problem on 3001 angles (plus ψ_S, ψ_B, ψ_0) with the expectation over the lognormal return
+  computed by Gauss-Legendre quadrature in the normal variable, split where the next state crosses a kink
+  of V_{t+1} (its zero angle and the region boundaries of the next date), with the cusp of V_{t+1} kept in
+  the interpolation between angles. It reads off the regions, evaluates the four ray functions by the same
+  quadrature, and compares the solver's policy with the exact rule of Proposition 4.1 (running maxima of
+  the four functions) and with the four-ratio rule of Theorem 4.6. Writes
+  `output/c2/quad_breakpoints/regions_quad.csv`, `regions_quad_detail.csv` and `compare.txt` (case by case
+  against `c2_regions.py`) in about 5 minutes. The exact rule matches in all 117 cases up to two grid
+  cells; SP_t holds in 89 of the 96 cases of the first four scenarios and in 9 of the 21 with θ = 0.6;
+  the four-ratio rule matches in 91 and 11. `--test` checks the number of quadrature nodes (24 against
+  48 per half-piece: C_t changes by at most 6e-8 of its maximum) and the one-period ray functions
+  against `c2_unimodality.py` (5e-9). Imports `c2_regions.py`, `c2_unimodality.py` and
+  `bps_tc_prototype.py`.
+- `c2_regions.py`: the same with 3000 equiprobable return nodes (`bps_tc_prototype.solve`, about
+  2.5 minutes; `output/c2/regions.csv`, `regions_detail.csv`). The regions are the same up to three grid
+  cells, except three cases with θ = 0.6 and k = 1 in which the sell arc splits, but the kinks of the
+  discrete law add small spurious local maxima to the ray functions (Supplement S2, "Discretization").
+  With 400 return nodes they also create spurious bands.
 - `c2_figure.py`: draws `output/c2/fig_regions.pdf` and `.png` (Figure 2) in about 10 seconds.
 - `c2_checks.py refine|nonsp|robust` (about 2 minutes in all; prints to the screen). `refine` gives the
-  base-case target ratios 3.33 / 4.95 / 14.41 / 6.85 and the angles of Remark 4.9. `nonsp` shows that in
-  the 12 cases without single-peakedness where the four ratios still match, the extra maxima lie on the
-  harmless side (5 cases) or are dips below 4e-6 (7 cases). `robust` shows that the sign of
-  C_t(ψ_S) ≈ −1e-4 for quarterly periods with k = 5 is the same with 6000 return nodes.
+  base-case target ratios 3.33 / 4.95 / 14.41 / 6.85 and the angles of Remark 4.9. `nonsp` shows, for the
+  3000-node solver, where the extra maxima lie in the cases without single-peakedness in which the four
+  ratios still match (with `c2_regions_quad.py` only two such cases remain). `robust` shows that the sign of
+  C_t(ψ_S) ≈ −1e-4 for quarterly periods with k = 5 is the same with 6000 return nodes (and with the
+  quadrature of `c2_regions_quad.py`).
 - `c2_lognormal_check.py` (about 30 seconds): checks the Gaussian representation of the weighted mean M(b)
   (Remark A.5) used in the proof of Proposition 4.16, the sign patterns of Step 4 of that proof for
   60 random parameter sets, and the quasi-concavity of the ray functions whenever m ≤ E S and
