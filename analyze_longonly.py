@@ -98,7 +98,7 @@ def main():
     sel = (w >= 0.85) & (w <= 1.45)
     ws = w[sel][::-1]
     cmap = ListedColormap([COL["no-trade"], COL["buy"], COL["sell"]])
-    fig, axes = plt.subplots(len(hs), len(costs), figsize=(4.2 * len(costs), 3.4 * len(hs)),
+    fig, axes = plt.subplots(len(hs), len(costs), figsize=(3.0 * len(costs), 2.6 * len(hs)),  # text prints at about 6-7 pt
                              sharex=True, sharey=True, constrained_layout=True)
     for r, h in enumerate(hs):
         t = T - h
@@ -112,23 +112,22 @@ def main():
             ax.axvline(1.0, color="#6b6b6b", lw=0.8)
             ax.set_xlim(0.85, 1.45)
             ax.set_ylim(0, 1)
-            ax.tick_params(labelsize=9, colors="#4a4a4a")
+            ax.tick_params(labelsize=10, colors="#4a4a4a")
             for sp in ax.spines.values():
                 sp.set_color("#9a9a9a")
                 sp.set_linewidth(0.6)
             if r == 0:
-                ax.set_title(f"cost {c * 100:g}%", fontsize=11, color="#1f1f1f")
+                ax.set_title(f"cost {c * 100:g}%", fontsize=12, color="#1f1f1f")
             if k == 0:
-                ax.set_ylabel(f"{h} period{'s' if h > 1 else ''} to go\nstock share $\\pi$", fontsize=10, color="#1f1f1f")
-            if r == len(hs) - 1:
-                ax.set_xlabel("wealth / discounted reference point", fontsize=10, color="#1f1f1f")
+                ax.set_ylabel(f"{h} period{'s' if h > 1 else ''} to go\nstock share $\\pi$", fontsize=11, color="#1f1f1f")
+    fig.supxlabel("wealth / discounted reference point", fontsize=11, color="#1f1f1f")
     handles = [Patch(facecolor=COL["buy"], label="buy"), Patch(facecolor=COL["no-trade"], edgecolor="#9a9a9a", lw=0.5, label="no trade"),
                Patch(facecolor=COL["sell"], label="sell"),
                Line2D([], [], color="#1f1f1f", ls="--", lw=1.6, label="optimal share without costs")]
-    fig.legend(handles=handles, loc="outside upper center", ncol=4, frameon=False, fontsize=10)
+    fig.legend(handles=handles, loc="outside upper center", ncol=4, frameon=False, fontsize=11)
     fig.savefig(os.path.join(OUT, "fig_longonly_regions.png"), dpi=170)
     with plt.rc_context({"pdf.fonttype": 42}):  # TrueType fonts in the PDF
-        fig.savefig(os.path.join(OUT, "fig_longonly_regions.pdf"))
+        fig.savefig(os.path.join(OUT, "fig_longonly_regions.pdf"), dpi=600)  # region maps at 600 dpi
     print("figure written")
 
 

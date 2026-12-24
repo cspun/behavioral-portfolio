@@ -9,7 +9,7 @@ In (b) and (c) the vertical axis is excess wealth per dollar of stock, m = (y + 
 a decreasing function of the angle (m = 1 + cot psi); pure cash is m = +inf and pure
 debt m = -inf, both in buy regions outside the window.
 Uses the angle-grid solver with 3001 angles and 3000 return nodes.
-Output: output/c2/fig_regions.png
+Output: output/c2/fig_regions.png and fig_regions.pdf
 """
 import os
 
@@ -70,7 +70,7 @@ def panel_cones(ax, rr, c):
     top = 1.22
     for slope, lab, ha in ((c, r"$\psi_S$", "left"), (-c, r"$\psi_B$", "right")):
         ax.plot([0, slope * top], [0, top], color=TXT, lw=0.7)
-        ax.text(slope * top + (0.015 if ha == "left" else -0.015), top - 0.02, lab, color=TXT, fontsize=9,
+        ax.text(slope * top + (0.015 if ha == "left" else -0.015), top - 0.02, lab, color=TXT, fontsize=12,
                 ha=ha, va="top")
     # example trades in (y, z) coordinates, target ray from the solver, then mapped to (w, z)
     dB, dS = np.array([-(1 + c), 1.0]), np.array([1 - c, -1.0])
@@ -92,7 +92,7 @@ def panel_cones(ax, rr, c):
     ax.set_ylim(0, 1.25)
     ax.set_xlabel(r"excess wealth $w=y+z$", color=TXT)
     ax.set_ylabel(r"stock $z$", color=TXT)
-    ax.set_title("(a) annual, 1% cost, one year to go", fontsize=10, color=TXT)
+    ax.set_title("(a) annual, 1% cost, one year to go", fontsize=13, color=TXT)
     style(ax)
 
 
@@ -113,13 +113,13 @@ def panel_horizon(ax, res, T, title, xlabel, c):
                 continue
             ax.bar(k, m_hi - m_lo, bottom=m_lo, width=0.62, color=COL[a], edgecolor="white", linewidth=0.8)
     ax.axhline(0, color=TXT, lw=0.6, ls=":")
-    ax.text(T + 0.45, 0.012, "zero\nwealth", color=TXT2, fontsize=8, va="bottom")
+    ax.text(T + 0.45, 0.012, "zero\nwealth", color=TXT2, fontsize=11, va="bottom")
     ax.set_xlim(0.4, T + 1.1)
     ax.set_ylim(*MLIM)
     ax.set_xticks(range(1, T + 1))
     ax.set_xlabel(xlabel, color=TXT)
-    ax.set_ylabel(r"excess wealth per dollar of stock, $(y+z)/z$", color=TXT)
-    ax.set_title(title, fontsize=10, color=TXT)
+    ax.set_ylabel("excess wealth per dollar\nof stock, $(y+z)/z$", color=TXT)
+    ax.set_title(title, fontsize=13, color=TXT)
     style(ax)
 
 
@@ -132,7 +132,9 @@ def main():
     ca, Ta = 0.02, 3
     resa, _, _ = solve(Ta, BASE["r"], BASE["Ep"], BASE["sigma"], BASE["theta"], BASE["lam"], ca, ca, ca,
                        n_psi=3001, nq=3000)
-    fig, axs = plt.subplots(1, 3, figsize=(13.5, 4.4), gridspec_kw=dict(width_ratios=[1.05, 1, 0.8]))
+    # sized so that, scaled to the text width, the text prints at about 6-7 pt
+    plt.rcParams.update({"xtick.labelsize": 11, "ytick.labelsize": 11, "axes.labelsize": 12, "legend.fontsize": 12})
+    fig, axs = plt.subplots(1, 3, figsize=(9.6, 4.0), gridspec_kw=dict(width_ratios=[1.05, 1, 0.8]))
     panel_cones(axs[0], res1[0], c)
     panel_horizon(axs[1], resq, Tq, "(b) quarterly, 0.5% cost", "quarters to go", cq)
     panel_horizon(axs[2], resa, Ta, "(c) annual, 2% cost", "years to go", ca)

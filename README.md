@@ -89,7 +89,7 @@ before the scripts that read them.
   κ ↦ E U(±1 + κ q), q = q_a or q_b, for lognormal returns, by Gauss-Legendre quadrature split at the kink,
   over 576 parameter sets. Writes `output/c2/unimodality.csv` in about 2.5 minutes. In all 147 well-posed
   sets with E q_a > 0 and E U(q_b) < 0 the four functions are single-peaked; the 128 failures are of the
-  two kinds (F1) and (F2) of Remark 4.17.
+  two kinds (F1) and (F2) of Remark 4.11 (explained in Remark 4.17).
 - `c2_regions.py`: several periods. Runs `bps_tc_prototype.solve` (3001 angles, 3000 return nodes) for five
   scenarios and six costs up to 6 periods, reads off the regions, evaluates the four ray functions from
   C_t, and compares the solver's policy with the exact rule of Proposition 4.1 (running maxima of the four
