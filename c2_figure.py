@@ -8,7 +8,8 @@
 In (b) and (c) the vertical axis is excess wealth per dollar of stock, m = (y + z) / z,
 a decreasing function of the angle (m = 1 + cot psi); pure cash is m = +inf and pure
 debt m = -inf, both in buy regions outside the window.
-Uses the angle-grid solver with 3001 angles and 3000 return nodes.
+Uses the solver of c2_regions_quad.py: 3001 angles (plus psi_S, psi_B, psi_0), with the return law
+integrated by quadrature split at the kinks of the next-period value.
 Output: output/c2/fig_regions.png and fig_regions.pdf
 """
 import os
@@ -19,7 +20,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Wedge, Patch
 
-from bps_tc_prototype import solve
+from c2_regions_quad import solve_quad
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "output", "c2")
 os.makedirs(OUT, exist_ok=True)
@@ -99,11 +100,10 @@ def panel_cones(ax, rr, c):
 def panel_horizon(ax, res, T, title, xlabel, c):
     for rr in res:
         k = T - rr["t"]
-        psi = rr["psi"]
-        h = 0.5 * (psi[1] - psi[0])
+        psi = rr["psi"]  # nearly uniform grid; region edges at the midpoints between grid angles
         for a, i0, i1 in segments(rr["act"]):
-            lo_psi = psi[i0] - (h if i0 else 0)
-            hi_psi = psi[i1] + (h if i1 < len(psi) - 1 else 0)
+            lo_psi = 0.5 * (psi[i0] + psi[i0 - 1]) if i0 else psi[0]
+            hi_psi = 0.5 * (psi[i1] + psi[i1 + 1]) if i1 < len(psi) - 1 else psi[-1]
             # m = 1 + cot(psi), decreasing in psi
             with np.errstate(divide="ignore"):
                 m_hi = 1 + np.cos(lo_psi) / np.sin(lo_psi) if np.sin(lo_psi) > 0 else 1e9
@@ -125,13 +125,13 @@ def panel_horizon(ax, res, T, title, xlabel, c):
 
 def main():
     c = 0.01
-    res1, _, _ = solve(1, BASE["r"], BASE["Ep"], BASE["sigma"], BASE["theta"], BASE["lam"], c, c, c, n_psi=3001, nq=3000)
+    res1 = solve_quad(1, BASE, c)
     cq, Tq = 0.005, 5
-    resq, _, _ = solve(Tq, QUART["r"], QUART["Ep"], QUART["sigma"], QUART["theta"], QUART["lam"], cq, cq, cq,
-                       n_psi=3001, nq=3000)
+    resq = solve_quad(Tq, QUART, cq)
     ca, Ta = 0.02, 3
-    resa, _, _ = solve(Ta, BASE["r"], BASE["Ep"], BASE["sigma"], BASE["theta"], BASE["lam"], ca, ca, ca,
-                       n_psi=3001, nq=3000)
+    resa = solve_quad(Ta, BASE, ca)
+    for rl in (res1, resq, resa):
+        assert all(rr["CB"] < 0 for rr in rl), "every horizon shown must be well-posed"
     # sized so that, scaled to the text width, the text prints at about 6-7 pt
     plt.rcParams.update({"xtick.labelsize": 11, "ytick.labelsize": 11, "axes.labelsize": 12, "legend.fontsize": 12})
     fig, axs = plt.subplots(1, 3, figsize=(9.6, 4.0), gridspec_kw=dict(width_ratios=[1.05, 1, 0.8]))

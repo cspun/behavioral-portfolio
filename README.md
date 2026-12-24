@@ -110,7 +110,8 @@ before the scripts that read them.
   cells, except three cases with θ = 0.6 and k = 1 in which the sell arc splits, but the kinks of the
   discrete law add small spurious local maxima to the ray functions (Supplement S2, "Discretization").
   With 400 return nodes they also create spurious bands.
-- `c2_figure.py`: draws `output/c2/fig_regions.pdf` and `.png` (Figure 2) in about 10 seconds.
+- `c2_figure.py`: draws `output/c2/fig_regions.pdf` and `.png` (Figure 2) with the solver of
+  `c2_regions_quad.py`, in about 10 seconds.
 - `c2_checks.py refine|nonsp|robust` (about 2 minutes in all; prints to the screen). `refine` gives the
   base-case target ratios 3.33 / 4.95 / 14.41 / 6.85 and the angles of Remark 4.9. `nonsp` shows, for the
   3000-node solver, where the extra maxima lie in the cases without single-peakedness in which the four
