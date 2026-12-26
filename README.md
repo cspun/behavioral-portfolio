@@ -11,7 +11,7 @@ S1–S3). Result numbers below (Theorem 3.10, Table 2, ...) refer to the paper.
 ## Requirements
 
 Python 3.12 with numpy, scipy and matplotlib (`pip install -r requirements.txt`; tested with numpy 2.5.5,
-scipy 1.18.1, matplotlib 3.11.2). Every script runs on one core; set `OMP_NUM_THREADS=1`,
+scipy 1.18.1, matplotlib 3.11.2). Every script runs on one core (`sensitivity_fine_nodes.py` can use several); set `OMP_NUM_THREADS=1`,
 `MKL_NUM_THREADS=1` and `OPENBLAS_NUM_THREADS=1`. Run times below are for one core of a desktop PC.
 
 Run the scripts from this folder. They write to `output/` (problem with borrowing) and
@@ -24,10 +24,10 @@ before the scripts that read them.
 
 | In the paper | Script | Output |
 |---|---|---|
-| Table 1 (critical costs, base case); Section 3.4 | `sensitivity.py --scenario base`, then `summarize_sensitivity.py` | `output/sensitivity/summary.csv` |
+| Table 1 (critical costs, base case); Section 3.4 | `check_return_nodes.py` (c*, 2001 angles and 6000 return nodes); `sensitivity.py --scenario base` and `summarize_sensitivity.py` (c_bh and c_even) | `output/sensitivity/return_nodes_check.csv`, `summary.csv` |
 | Figure 1 (well-posed horizon against the cost) | `wellposed_horizon.py` (after `frictionless_comparison.py`) | `output/fig_wellposed_horizon.pdf` (and `.png`) |
-| Table 2, Section 3.5, Figure S1 (other frequencies and preferences) | `sensitivity.py` (all scenarios), `summarize_sensitivity.py` | `output/sensitivity/` |
-| Section 3.5 and Conclusion, "Continuous trading" (26 and 52 periods a year) | `sensitivity.py --scenario biweekly` / `weekly` | `output/sensitivity/biweekly_k26-26.csv`, `weekly_k52-52*.csv` |
+| Table 2, Section 3.5, Figure S1 (other frequencies and preferences) | `sensitivity.py` (all scenarios), `summarize_sensitivity.py` (c_bh, c_even and c* with 400 return nodes); `sensitivity_fine_nodes.py` (c* with 6000 return nodes, the values reported); `summarize_sensitivity.py` again for Figure S1 | `output/sensitivity/summary.csv`, `summary_nq6000.csv` |
+| Section 3.5 and Conclusion, "Continuous trading" (26 and 52 periods a year) | `sensitivity.py --scenario biweekly` / `weekly`, then `sensitivity_fine_nodes.py` | `output/sensitivity/biweekly_k26-26.csv`, `weekly_k52-52*.csv`, `summary_nq6000.csv` |
 | Corollary 3.12, Remark 3.13, Supplement S1 (comparison bound) | `frictionless_comparison.py` | `output/frictionless_*.csv` |
 | Table S1 (return nodes) | `check_return_nodes.py` | `output/sensitivity/return_nodes_check.csv` |
 | Remark 4.9 (base-case ratios and angles); checks in Section 4.5 and Supplement S2 | `c2_checks.py refine / nonsp / robust` | screen |
@@ -54,7 +54,7 @@ before the scripts that read them.
 - `wellposed_horizon.py`: for costs α = β = δ from 0 to 5% in steps of 0.25%, the exact well-posed horizon
   (recursion of Theorem 3.1 on C_t(ψ_B), 2001 angles, up to 6 periods) and the buy-and-hold bound
   b^(k) ≤ λ of Proposition 3.6. Writes `output/wellposed_horizon.csv`, `output/critical_cost.csv` (critical
-  costs on the 0.25% grid; the bisection values in `output/sensitivity/summary.csv` are the ones reported)
+  costs on the 0.25% grid; the values reported in the paper are found by bisection, see below)
   and `output/fig_wellposed_horizon.pdf` and `.png` (Figure 1) in about 2 minutes; when
   `output/frictionless_comparison.csv` exists the figure also shows the sufficient bound of Theorem 3.10.
   `--confirm 0.005` rechecks one cost on 4001 and 8001 angles; `--plot_only` redraws from the CSVs.
@@ -76,11 +76,18 @@ before the scripts that read them.
   with `--n_psi 4001`): one-year c* = 0.428% (biweekly), 0.476% (weekly), 0.477% (weekly, 4001 angles);
   these runs are not in summary.csv.
 - `summarize_sensitivity.py`: merges those files into `output/sensitivity/summary.csv` and draws
-  `output/sensitivity/fig_sensitivity.png` (Figure S1). Results: one-year c* = 0 (annual), 0.074%
+  `output/sensitivity/fig_sensitivity.png` (Figure S1, with the 6000-node values of c* when
+  `summary_nq6000.csv` exists). Results with 400 return nodes: one-year c* = 0 (annual), 0.074%
   (quarterly), 0.338% (monthly); base c* = 0, 0.648, 1.946, 3.397, 4.956, 6.592% for k = 1..6;
   c_bh ≤ c* ≤ c_even in all 50 cases.
 - `check_return_nodes.py`: recomputes the base-case c*(k) on (angles, return nodes) = (2001, 400),
-  (2001, 3000), (2001, 6000) and (4001, 6000) (Table S1). The largest change is 0.005 percentage points.
+  (2001, 3000), (2001, 6000) and (4001, 6000) (Table S1). The column (2001, 6000) gives c* in Table 1:
+  0, 0.650, 1.947, 3.399, 4.959, 6.596%. The largest change from 400 nodes is 0.005 percentage points.
+- `sensitivity_fine_nodes.py`: repeats the bisection for c* with 6000 return nodes in every case of
+  `summary.csv` and for one year of biweekly and weekly trading, starting from the 400-node values. Writes
+  `output/sensitivity/summary_nq6000.csv` (Table 2 and Section 3.5) in about 13 minutes with 4 processes
+  (`--workers 4`). The largest change is 0.009 percentage points (λ = 1.5, six periods); one-year c* =
+  0.427% (biweekly) and 0.476% (weekly).
 
 ## Policy structure (Section 4)
 

@@ -1,8 +1,8 @@
 """Return-node check of the critical costs c*(k) of the base case (referee point D7).
 
 Recomputes c*(k), k = 1..6, by bisection with the angle solver of bps_tc_prototype.py on
-  (n_psi, nq) = (2001, 400) [the paper's grid], (2001, 3000), (2001, 6000), (4001, 6000),
-bracketing each c* within +-0.4 percentage points of the paper's value (widened if needed).
+  (n_psi, nq) = (2001, 400), (2001, 3000), (2001, 6000) [the grid of the paper], (4001, 6000),
+bracketing each c* within +-0.4 percentage points of a first estimate (widened if needed; column `paper`).
 Writes output/sensitivity/return_nodes_check.csv.
 Usage: python check_return_nodes.py [--it 16]
 """
@@ -16,7 +16,7 @@ from bps_tc_prototype import solve
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "output", "sensitivity")
 P = dict(r=1.02, Ep=1.07, sigma=0.18, theta=0.88, lam=2.25)
-# c*(k) of the paper (2001 angles, 400 nodes; output/sensitivity/base_k*.csv)
+# first estimates: c*(k) on 2001 angles and 400 nodes (output/sensitivity/base_k*.csv)
 PAPER = {1: 0.0, 2: 0.0064836787, 3: 0.0194578285, 4: 0.0339685418, 5: 0.0495554861, 6: 0.0659176763}
 
 

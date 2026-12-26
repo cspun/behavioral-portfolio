@@ -3,6 +3,9 @@
 Panels: (a) period length (exact c* against the horizon in years: annual, quarterly, monthly);
 (b) loss aversion lambda; (c) theta. The base case (annual, lambda = 2.25, theta = 0.88) is blue in every
 panel. Dashed thin lines are the sufficient bound c_even of Theorem 3.10 in the same colour.
+
+summary.csv holds the values with 400 return nodes. When summary_nq6000.csv exists (sensitivity_fine_nodes.py,
+which starts from summary.csv), the figure uses its values of c*, the ones reported in the paper.
 """
 import csv
 import glob
@@ -56,6 +59,13 @@ def main():
                 w.writerow([name, k, round(v["horizon_years"], 4), round(100 * v["c_bh"], 4),
                             round(100 * v["c_star"], 4), round(100 * v["c_even"], 4),
                             round(ratio, 3) if ratio != "" else ""])
+
+    fine = os.path.join(SD, "summary_nq6000.csv")
+    if os.path.exists(fine):
+        with open(fine) as fh:
+            for r in csv.DictReader(fh):
+                if r["scenario"] in data:
+                    data[r["scenario"]][int(r["k"])]["c_star"] = float(r["c_star_fine_pct"]) / 100
 
     import matplotlib
     matplotlib.use("Agg")
