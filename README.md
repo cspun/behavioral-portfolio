@@ -2,7 +2,7 @@
 
 Code for the paper
 
-> Chi Seng Pun and Zi Ye (2026). *Multi-period behavioral portfolio selection with transaction costs:
+> Chi Seng Pun (2026). *Multi-period behavioral portfolio selection with transaction costs:
 > Well-posedness and policy structure.* Working paper.
 
 The scripts compute every number, table and figure of the paper and of its online supplement (Sections
@@ -47,7 +47,7 @@ before the scripts that read them.
   function (Lemma 2.2). Its function `solve` is used by the scripts below. Run on its own with
   `--T 2 --cost 0 0.01`; it writes `output/summary_T{T}.json` (trade intervals at each date, and `CB`, the
   well-posedness test value C_t(ψ_B), which must be at most 0) and `.npz` arrays. Without costs it checks
-  itself against the frictionless recursion of Ye (2023, Chapter 3).
+  itself against the frictionless recursion (as in Shi, Cui and Li, 2015, without short selling).
 
 ## Well-posedness (Section 3)
 
@@ -138,8 +138,7 @@ before the scripts that read them.
   interpolation. Default grid: 1,101 ω points (dense on [0.25, 0.75], that is w in [1/3, 3]), 201 π points,
   400 return nodes.
   - `--selftest` (about 100 s): without costs φ does not depend on π and values and policies match an
-    independent one-dimensional solver; the last-period policy matches the frictionless targets of
-    Ye (2023, Chapter 3); ω = 0 gives the power-utility value. Writes `output_longonly/selftest.json`.
+    independent one-dimensional solver; the last-period policy matches the frictionless targets; ω = 0 gives the power-utility value. Writes `output_longonly/selftest.json`.
   - `--T 4` (about 140 s per cost) writes `output_longonly/LO_T4_cost{c}.npz` for the default costs
     `--cost 0 0.005 0.01 0.02`, the ones used in the paper.
   - Grid options: `--nq` return nodes, `--n_base` uniform ω points on [0, 1], `--n_dense` extra ω points on
