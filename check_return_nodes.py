@@ -1,4 +1,4 @@
-"""Return-node check of the critical costs c*(k) of the base case (referee point D7).
+"""Return-node check of the critical costs c*(k) of the base case.
 
 Recomputes c*(k), k = 1..6, by bisection with the angle solver of bps_tc_prototype.py on
   (n_psi, nq) = (2001, 400), (2001, 3000), (2001, 6000) [the grid of the paper], (4001, 6000),
