@@ -119,7 +119,7 @@ def main():
             if r == 0:
                 ax.set_title(f"cost {c * 100:g}%", fontsize=12, color="#1f1f1f")
             if k == 0:
-                ax.set_ylabel(f"{h} period{'s' if h > 1 else ''} to go\nstock share $\\pi$", fontsize=11, color="#1f1f1f")
+                ax.set_ylabel(f"{h} period{'s' if h > 1 else ''} to go\nstock share", fontsize=11, color="#1f1f1f")
     fig.supxlabel("wealth / discounted reference point", fontsize=11, color="#1f1f1f")
     handles = [Patch(facecolor=COL["buy"], label="buy"), Patch(facecolor=COL["no-trade"], edgecolor="#9a9a9a", lw=0.5, label="no trade"),
                Patch(facecolor=COL["sell"], label="sell"),

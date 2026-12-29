@@ -97,7 +97,7 @@ before the scripts that read them.
   κ ↦ E U(±1 + κ q), q = q_a or q_b, for lognormal returns, by Gauss-Legendre quadrature split at the kink,
   over 576 parameter sets. Writes `output/c2/unimodality.csv` in about 2.5 minutes. In all 147 well-posed
   sets with E q_a > 0 and E U(q_b) < 0 the four functions are single-peaked; the 128 failures are of the
-  two kinds (F1) and (F2) of Remark 4.11 (explained in Remark 4.17).
+  two shapes behind the interior buy arcs and the detached sell arcs of Remark 4.11 (explained in Remark 4.17).
 - `c2_regions_quad.py`: several periods (Table 3). For five scenarios and six costs up to 6 periods it
   solves the problem on 3001 angles (plus ψ_S, ψ_B, ψ_0) with the expectation over the lognormal return
   computed by Gauss-Legendre quadrature in the normal variable, split where the next state crosses a kink
@@ -125,7 +125,7 @@ before the scripts that read them.
   ratios still match (with `c2_regions_quad.py` only two such cases remain). `robust` shows that the sign of
   C_t(ψ_S) ≈ −1e-4 for quarterly periods with k = 5 is the same with 6000 return nodes (and with the
   quadrature of `c2_regions_quad.py`).
-- `c2_lognormal_check.py` (about 30 seconds): checks the Gaussian representation of the weighted mean M(b)
+- `c2_lognormal_check.py` (about 30 seconds): checks the Gaussian representation of the weighted mean S̄(b)
   (Remark A.5) used in the proof of Proposition 4.16, the sign patterns of Step 4 of that proof for
   60 random parameter sets, and the quasi-concavity of the ray functions whenever m ≤ E S and
   E U(S − m) ≤ 0.
@@ -153,7 +153,7 @@ before the scripts that read them.
   `output_longonly/regions.csv` (27 of 8,442 grid points differ, all within two π-steps of a predicted
   boundary), and Table 4 from `LO_T4_cost*.npz`.
 - `longonly_refine_compare.py` (under a minute): compares the default and refined solutions at their
-  common grid points (Supplement S3, "Accuracy" and "A jump near the reference point"). Actions agree at
+  common grid points (Supplement S3). Actions agree at
   more than 99.9% of the points with 0.5 < w < 2 for every cost and horizon; there are no sales with two
   or more periods to go in either run; at 0.5% cost with two periods to go the target share drops from
   0.51 to 0.05 at w ≈ 1.006. `--fine refined_npi401` compares with the 401-point π grid instead.

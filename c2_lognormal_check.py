@@ -1,7 +1,7 @@
 """Numerical check of Proposition 4.16 of the paper (lognormal returns, last period) and Remark A.5.
 One core, about 30 seconds. Prints to the screen, writes no files.
 
-  1. M(b) = b + theta Gamma(b)/|Gamma'(b)| computed directly agrees with the Gaussian representation
+  1. the weighted mean M(b) (written with a bar over S in Remark A.5) = b + theta Gamma(b)/|Gamma'(b)| computed directly agrees with the Gaussian representation
      (A/B) F(u)/F(u + sigma^2) of Step 3 (relative difference about 1e-4 or less, quadrature error).
   2. For 60 random (theta, lambda, sigma, mu) and many levels m, the sign pattern of M - m on (0, inf)
      is the one of Step 4 (+-+ if m < M0, -+ if M0 <= m <= E S, -+- if m > E S, blocks possibly missing).

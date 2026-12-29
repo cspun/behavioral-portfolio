@@ -113,7 +113,7 @@ def panel_horizon(ax, res, T, title, xlabel, c):
                 continue
             ax.bar(k, m_hi - m_lo, bottom=m_lo, width=0.62, color=COL[a], edgecolor="white", linewidth=0.8)
     ax.axhline(0, color=TXT, lw=0.6, ls=":")
-    ax.text(T + 0.45, 0.012, "zero\nwealth", color=TXT2, fontsize=11, va="bottom")
+    ax.text(T + 0.45, 0.012, "zero\nexcess\nwealth", color=TXT2, fontsize=11, va="bottom")
     ax.set_xlim(0.4, T + 1.1)
     ax.set_ylim(*MLIM)
     ax.set_xticks(range(1, T + 1))
