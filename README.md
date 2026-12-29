@@ -27,14 +27,14 @@ before the scripts that read them.
 | Table 1 (critical costs, base case); Section 3.4 | `check_return_nodes.py` (c*, 2001 angles and 6000 return nodes); `sensitivity.py --scenario base` and `summarize_sensitivity.py` (c_bh and c_even) | `output/sensitivity/return_nodes_check.csv`, `summary.csv` |
 | Figure 1 (well-posed horizon against the cost) | `wellposed_horizon.py` (after `frictionless_comparison.py`) | `output/fig_wellposed_horizon.pdf` (and `.png`) |
 | Table 2, Section 3.5, Figure S1 (other frequencies and preferences) | `sensitivity.py` (all scenarios), `summarize_sensitivity.py` (c_bh, c_even and c* with 400 return nodes); `sensitivity_fine_nodes.py` (c* with 6000 return nodes, the values reported); `summarize_sensitivity.py` again for Figure S1 | `output/sensitivity/summary.csv`, `summary_nq6000.csv` |
-| Section 3.5 and Conclusion, "Continuous trading" (26 and 52 periods a year) | `sensitivity.py --scenario biweekly` / `weekly`, then `sensitivity_fine_nodes.py` | `output/sensitivity/biweekly_k26-26.csv`, `weekly_k52-52*.csv`, `summary_nq6000.csv` |
+| Section 3.5 (26 and 52 periods a year) | `sensitivity.py --scenario biweekly` / `weekly`, then `sensitivity_fine_nodes.py` | `output/sensitivity/biweekly_k26-26.csv`, `weekly_k52-52*.csv`, `summary_nq6000.csv` |
 | Corollary 3.12, Remark 3.13, Supplement S1 (comparison bound) | `frictionless_comparison.py` | `output/frictionless_*.csv` |
 | Table S1 (return nodes) | `check_return_nodes.py` | `output/sensitivity/return_nodes_check.csv` |
 | Remark 4.9 (base-case ratios and angles); checks in Section 4.5 and Supplement S2 | `c2_checks.py refine / nonsp / robust` | screen |
 | Remark 4.14 and Example 4.15 (last-period targets) | `last_period_targets.py` | screen |
 | Section 4.5 (one-period counts over 576 parameter sets) | `c2_unimodality.py` | `output/c2/unimodality.csv` |
 | Table 3, Table S2, Section 4.5 (regions over several periods) | `c2_regions_quad.py` | `output/c2/quad_breakpoints/regions_quad.csv`, `regions_quad_detail.csv`, `compare.txt` |
-| Section 4.5 and Supplement S2, "Discretization" (3000 return nodes, for comparison) | `c2_regions.py` | `output/c2/regions.csv`, `output/c2/regions_detail.csv` |
+| Section 4.5 and Supplement S2 (3000 return nodes, for comparison) | `c2_regions.py` | `output/c2/regions.csv`, `output/c2/regions_detail.csv` |
 | Figure 2 (trade regions) | `c2_figure.py` | `output/c2/fig_regions.pdf` (and `.png`) |
 | Proposition 4.16 and Remark A.5 (numerical checks) | `c2_lognormal_check.py` | screen |
 | Section 5, Figure 3, Table 4 (long-only) | `bps_longonly.py`, `analyze_longonly.py`, `longonly_check.py` | `output_longonly/` |
@@ -115,7 +115,7 @@ before the scripts that read them.
 - `c2_regions.py`: the same with 3000 equiprobable return nodes (`bps_tc_prototype.solve`, about
   2.5 minutes; `output/c2/regions.csv`, `regions_detail.csv`). The regions are the same up to three grid
   cells, except three cases with θ = 0.6 and k = 1 in which the sell arc splits, but the kinks of the
-  discrete law add small spurious local maxima to the ray functions (Supplement S2, "Discretization").
+  discrete law add small spurious local maxima to the ray functions (Supplement S2).
   With 400 return nodes they also create spurious bands.
 - `c2_figure.py`: draws `output/c2/fig_regions.pdf` and `.png` (Figure 2) with the solver of
   `c2_regions_quad.py`, in about 10 seconds.

@@ -10,8 +10,7 @@ Scenarios (annual figures: r = 1.02, E p = 1.07, sigma = 0.18, theta = 0.88, lam
   base      annual periods, k = 1..6
   quarterly quarterly periods, k = 1..8 (two years)
   monthly   monthly periods, k = 1..12 (one year)
-  biweekly, weekly   26 or 52 periods a year, k up to one year (run with --kmin = --kmax = 26 or 52; used
-            only for the continuous-trading conjecture in the conclusion)
+  biweekly, weekly   26 or 52 periods a year, k up to one year (run with --kmin = --kmax = 26 or 52; Section 3.5)
   lam1.5, lam3.0, theta0.6, theta0.75   annual periods, k = 1..6
 
 Usage: python sensitivity.py --scenario monthly [--kmin 1 --kmax 8] [--n_psi 2001] [--nq_even 4000] [--it 12]
