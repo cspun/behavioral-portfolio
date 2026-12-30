@@ -29,6 +29,7 @@ before the scripts that read them.
 | Table 2, Section 3.5, Figure S1 (other frequencies and preferences) | `sensitivity.py` (all scenarios), `summarize_sensitivity.py` (c_bh, c_even and c* with 400 return nodes); `sensitivity_fine_nodes.py` (c* with 6000 return nodes, the values reported); `summarize_sensitivity.py` again for Figure S1 | `output/sensitivity/summary.csv`, `summary_nq6000.csv` |
 | Section 3.5 (26 and 52 periods a year) | `sensitivity.py --scenario biweekly` / `weekly`, then `sensitivity_fine_nodes.py` | `output/sensitivity/biweekly_k26-26.csv`, `weekly_k52-52*.csv`, `summary_nq6000.csv` |
 | Corollary 3.12, Remark 3.13, Supplement S1 (comparison bound) | `frictionless_comparison.py` | `output/frictionless_*.csv` |
+| Section 3.6 (long horizons, up to 416 trading dates a year, the bound of Theorem 3.15) | `long_horizons.py horizon / frequency / bound` | `output/long_horizons/` |
 | Table S1 (return nodes) | `check_return_nodes.py` | `output/sensitivity/return_nodes_check.csv` |
 | Remark 4.9 (base-case ratios and angles); checks in Section 4.5 and Supplement S2 | `c2_checks.py refine / nonsp / robust` | screen |
 | Remark 4.14 and Example 4.15 (last-period targets) | `last_period_targets.py` | screen |
@@ -88,6 +89,12 @@ before the scripts that read them.
   `output/sensitivity/summary_nq6000.csv` (Table 2 and Section 3.5) in about 13 minutes with 4 processes
   (`--workers 4`). The largest change is 0.009 percentage points (λ = 1.5, six periods); one-year c* =
   0.427% (biweekly) and 0.476% (weekly).
+- `long_horizons.py`: the numbers of Section 3.6, in the base case. Its solver is the recursion of Theorem 3.1 with
+  the best trades found by running maxima along the lines of trade, so that one date takes one pass over the
+  grid of angles. `horizon` gives c_bh and c* for 2 to 60 years; `frequency` gives the one-year c* for 4 to
+  416 trading dates on three grids; `bound` gives c_bar(τ) of Theorem 3.15; `check` recomputes Table 1
+  (0.65, 1.95, 3.40, 4.96, 6.60%). Writes `output/long_horizons/base_case_horizons.csv`,
+  `one_year_frequency.csv` and `c_bar.csv`; `frequency` takes the longest, about an hour.
 
 ## Policy structure (Section 4)
 
